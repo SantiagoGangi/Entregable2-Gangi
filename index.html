@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskMaster | Gestión Freelance</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">
+            <i class="fa-solid fa-layer-group me-2"></i>TaskMaster
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menuNavegacion"
+            aria-controls="menuNavegacion"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="menuNavegacion">
+            <ul class="navbar-nav ms-auto align-items-center">
+              <li class="nav-item">
+                <a class="nav-link active" href="#nuevo-proyecto"
+                  ><i class="fa-solid fa-plus me-1"></i> Nuevo</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#dashboard"
+                  ><i class="fa-solid fa-chart-simple me-1"></i> Tablero</a
+                >
+              </li>
+              <li class="nav-item">
+                <button id="btnBorrarTodo" class="btn btn-sm btn-danger ms-3">
+                  <i class="fa-solid fa-trash-can me-1"></i> Borrar Todo
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container my-5">
+      <section id="nuevo-proyecto" class="mb-5 p-4 card-custom">
+        <h2 class="mb-4">
+          <i class="fa-solid fa-rocket me-2"></i>Crear Proyecto
+        </h2>
+        <form id="formProyecto">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="nombre" class="form-label"
+                >Nombre del Cliente / Proyecto</label
+              >
+              <div class="input-group">
+                <span class="input-group-text"
+                  ><i class="fa-solid fa-user-tie"></i
+                ></span>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nombre"
+                  placeholder="Ej: Diseño Web LaBoconna"
+                  required
+                />
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="tarifa" class="form-label">Tarifa por Hora</label>
+              <div class="input-group">
+                <span class="input-group-text"
+                  ><i class="fa-solid fa-dollar-sign"></i
+                ></span>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="tarifa"
+                  placeholder="Ej: 2000"
+                  min="1"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="descripcion" class="form-label"
+              >Descripción breve</label
+            >
+            <textarea
+              class="form-control"
+              id="descripcion"
+              rows="2"
+              placeholder="Detalles clave..."
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="fa-solid fa-floppy-disk me-2"></i>Guardar Proyecto
+          </button>
+        </form>
+      </section>
+
+      <section id="dashboard" class="mb-4">
+        <div
+          class="d-flex justify-content-between align-items-center flex-wrap gap-2"
+        >
+          <h3><i class="fa-solid fa-list-check me-2"></i>Mis Proyectos</h3>
+          <div class="btn-group shadow-sm" role="group">
+            <button
+              type="button"
+              class="btn btn-outline-light active"
+              id="filtroTodos"
+            >
+              Todos
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-light"
+              id="filtroActivos"
+            >
+              En Proceso
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-light"
+              id="filtroFinalizados"
+            >
+              Finalizados
+            </button>
+          </div>
+        </div>
+
+        <div class="alert alert-custom mt-3 text-center shadow-sm">
+          <strong
+            ><i class="fa-solid fa-sack-dollar me-2"></i>Ganancia Total
+            Estimada:
+          </strong>
+          <span id="gananciaTotal">$0</span>
+        </div>
+      </section>
+
+      <section id="contenedorProyectos" class="row g-4">
+        <div class="col-12 text-center text-muted py-5" id="mensajeVacio">
+          <i class="fa-solid fa-folder-open fa-3x mb-3 opacity-50"></i>
+          <p>Todavía no hay proyectos cargados.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center py-4">
+      <p class="m-0 text-muted">
+        <small>TaskMaster © 2025 - Simulador Freelance</small>
+      </p>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+    <script src="js/Clases.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
